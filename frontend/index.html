@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAYA – Your Personal AI Knowledge Assistant</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">M</div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>MAYA</h1>
+          </div>
+          <p class="brand-tagline">Your Personal AI Knowledge Assistant</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="provider-pill" class="provider-pill" title="Active AI Provider">
+          <span id="provider-dot" class="status-dot"></span>
+          <span id="provider-label">Google Gemini</span>
+        </div>
+        <button
+          id="mobile-docs-toggle"
+          class="icon-btn mobile-only"
+          type="button"
+          aria-label="Toggle documents panel"
+          title="Documents"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+        </button>
+        <button
+          id="settings-btn"
+          class="icon-btn"
+          type="button"
+          aria-label="Open settings"
+          title="Settings"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Sidebar: Document Upload + Document Library -->
+      <aside id="documents-sidebar" class="sidebar" aria-label="Document management">
+        <section class="panel upload-panel">
+          <div class="panel-header">
+            <h2>Upload Documents</h2>
+            <span class="file-types-hint">PDF · DOCX · TXT</span>
+          </div>
+
+          <div
+            id="dropzone"
+            class="dropzone"
+            role="button"
+            tabindex="0"
+            aria-label="Drop PDF, DOCX, or TXT files here, or click to browse"
+          >
+            <input
+              id="file-input"
+              type="file"
+              accept=".pdf,.docx,.txt"
+              multiple
+              hidden
+            >
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <p class="dropzone-title">Drag &amp; drop files here</p>
+            <p class="dropzone-sub">or choose one or more documents</p>
+            <button id="browse-btn" class="btn btn-primary btn-sm" type="button">
+              Browse Files
+            </button>
+          </div>
+
+          <div id="upload-progress-wrap" class="upload-progress-wrap" hidden>
+            <div class="upload-progress-head">
+              <span id="upload-status-text">Uploading...</span>
+              <span id="upload-percent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="upload-progress-bar" class="progress-bar"></div>
+            </div>
+          </div>
+
+          <p id="upload-feedback" class="feedback-msg" aria-live="polite" hidden></p>
+        </section>
+
+        <section class="panel library-panel">
+          <div class="panel-header">
+            <div class="library-title-group">
+              <h2>Document Library</h2>
+              <span id="doc-count-pill" class="count-pill">0</span>
+            </div>
+            <button id="clear-selection-btn" class="text-link-btn" type="button" hidden>
+              Clear selection
+            </button>
+          </div>
+
+          <p class="library-hint">Select documents to focus Maya's answers, or leave unselected to search all.</p>
+
+          <div id="document-list" class="document-list">
+            <div class="empty-library">
+              <p>No documents uploaded yet.</p>
+              <span>Upload a PDF, DOCX, or TXT file above to start asking questions or generating summaries.</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Main Area: Maya Chat -->
+      <section class="chat-panel" aria-label="Conversation with Maya">
+        <div class="chat-topbar">
+          <div class="scope-indicator">
+            <span class="scope-label">Scope:</span>
+            <span id="scope-pill" class="scope-pill">All documents</span>
+          </div>
+          <button id="clear-chat-btn" class="btn btn-ghost btn-sm" type="button">
+            Clear conversation
+          </button>
+        </div>
+
+        <div id="chat-messages" class="chat-messages" aria-live="polite">
+          <!-- Welcome state rendered by app.js -->
+        </div>
+
+        <div id="chat-error-banner" class="error-banner" role="alert" hidden></div>
+
+        <form id="chat-form" class="chat-input-bar" autocomplete="off">
+          <textarea
+            id="question-input"
+            rows="1"
+            placeholder="Ask Maya anything about your documents..."
+            aria-label="Ask Maya anything about your documents"
+          ></textarea>
+          <button id="send-btn" class="btn btn-primary send-btn" type="submit">
+            Send
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Document Summary Reading Modal -->
+  <div id="summary-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="summary-modal-title">
+    <div class="modal-card modal-summary">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Document Summary</span>
+          <h2 id="summary-modal-title">Summary</h2>
+          <p id="summary-modal-meta" class="modal-meta"></p>
+        </div>
+        <button id="close-summary-btn" class="icon-btn" type="button" aria-label="Close summary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="summary-modal-body" class="modal-body markdown-body"></div>
+
+      <div class="modal-footer">
+        <div class="modal-footer-left">
+          <button id="copy-summary-btn" class="btn btn-secondary btn-sm" type="button">Copy Summary</button>
+          <button id="regenerate-summary-btn" class="btn btn-secondary btn-sm" type="button">Regenerate</button>
+        </div>
+        <button id="ask-about-doc-btn" class="btn btn-primary btn-sm" type="button">Ask about this document</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card modal-settings">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Assistant Settings</span>
+          <h2 id="settings-modal-title">MAYA Configuration</h2>
+        </div>
+        <button id="close-settings-btn" class="icon-btn" type="button" aria-label="Close settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="settings-list">
+          <div class="settings-row">
+            <span class="settings-label">AI Provider</span>
+            <span id="setting-provider" class="settings-value">Google Gemini</span>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">Connection</span>
+            <span id="setting-status" class="settings-value">Checking...</span>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">Supported Documents</span>
+            <span id="setting-filetypes" class="settings-value">PDF, DOCX, TXT</span>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">Max Upload Size</span>
+            <span id="setting-maxsize" class="settings-value">15 MB</span>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">Personal Knowledge Profile</span>
+            <span id="setting-profile" class="settings-value">Enabled</span>
+          </div>
+        </div>
+
+        <div id="settings-profile-actions" class="settings-actions">
+          <button id="sync-profile-btn" class="btn btn-secondary btn-sm" type="button">
+            Refresh Personal Knowledge
+          </button>
+          <span id="settings-feedback" class="feedback-msg inline" aria-live="polite"></span>
+        </div>
+
+        <p class="settings-note">API keys and model settings are managed securely on the server via environment variables.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/config.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

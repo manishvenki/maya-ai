@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local user data & uploads (never commit private documents)
+data/
+uploads/
+
+# Vercel local CLI state
+.vercel/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
