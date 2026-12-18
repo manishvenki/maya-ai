@@ -3,27 +3,10 @@
   "version": 2,
   "functions": {
     "api/index.py": {
-      "maxDuration": 60
+      "maxDuration": 60,
+      "includeFiles": "{frontend/**,docs/PERSONAL_KNOWLEDGE.md}"
     }
   },
-  "rewrites": [
-    {
-      "source": "/static/(.*)",
-      "destination": "/frontend/$1"
-    },
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index.py"
-    },
-    {
-      "source": "/favicon.ico",
-      "destination": "/api/index.py"
-    },
-    {
-      "source": "/",
-      "destination": "/frontend/index.html"
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",

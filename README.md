@@ -5,6 +5,7 @@
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Google Gemini](https://img.shields.io/badge/Google%20Gemini-google--genai-FACC15?logo=google&logoColor=18181B)](https://ai.google.dev/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-18181B?logo=vercel&logoColor=white)](https://maya-ai-psi.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-FACC15.svg)](LICENSE)
 
 ---
